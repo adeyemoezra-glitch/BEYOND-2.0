@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEYOND 2.0 — The Forgotten City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="noise"></div>
+<section id="authScreen" class="auth-screen">
+  <div class="auth-art">
+    <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="sigil">B</div>
+    <div class="auth-art-copy"><span class="eyebrow">AN INTERACTIVE MYSTERY UNIVERSE</span><h1>Every clue<br>changes <i>everything.</i></h1><p>Enter the city. Question its people. Find the truth buried beneath it.</p></div>
+    <div class="auth-foot">BEYOND INTELLIGENCE SYSTEMS <span>VERSION 2.0</span></div>
+  </div>
+  <div class="auth-panel">
+    <div class="brand"><span class="brand-mark">B.</span><span>BEYOND <small>INVESTIGATION ENGINE</small></span></div>
+    <div class="auth-form-wrap">
+      <div class="eyebrow">PLAYER ACCESS</div><h2 id="authTitle">Return to the unknown.</h2><p class="muted" id="authSub">Sign in to continue your investigation.</p>
+      <form id="authForm">
+        <div id="usernameField" class="field hidden"><label>PLAYER NAME</label><input name="username" minlength="3" maxlength="24" placeholder="Choose a username"></div>
+        <div class="field"><label>EMAIL ADDRESS</label><input name="email" type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label>PASSWORD</label><input name="password" type="password" minlength="8" required placeholder="At least 8 characters"></div>
+        <button class="primary full" id="authSubmit">Sign in <span>↗</span></button>
+      </form>
+      <p class="switch-auth"><span id="switchText">New to BEYOND?</span> <button id="switchMode" class="text-btn">Create an account</button></p>
+      <div id="authError" class="error"></div>
+      <div class="privacy-note">Your investigation is private to your account on this installation.</div>
+    </div>
+  </div>
+</section>
+
+<main id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">B.</span><span>BEYOND <small>INVESTIGATION ENGINE</small></span></div>
+    <div class="case-label">ACTIVE INVESTIGATION</div>
+    <div class="case-mini"><div class="case-thumb">01</div><div><b>THE FORGOTTEN CITY</b><small>THE MISSING CARTOGRAPHER</small></div></div>
+    <nav>
+      <button class="nav-item active" data-tab="investigate"><span>⌖</span> Investigation</button>
+      <button class="nav-item" data-tab="evidence"><span>◈</span> Evidence board <em id="clueCount">0</em></button>
+      <button class="nav-item" data-tab="people"><span>◎</span> People of the city</button>
+      <button class="nav-item" data-tab="deduction"><span>⌁</span> Final deduction</button>
+    </nav>
+    <div class="sidebar-bottom"><div class="status-dot"></div><span id="engineStatus">MYSTERY ENGINE ONLINE</span><button id="logoutBtn" title="Sign out">↗</button></div>
+  </aside>
+  <section class="main-area">
+    <header class="topbar"><div><span class="eyebrow">CHAPTER 01</span><span class="top-title">THE FORGOTTEN CITY</span></div><div class="player"><div class="avatar" id="avatar">P</div><div><b id="playerName">Player</b><small>INVESTIGATOR</small></div></div></header>
+    <div class="content">
+      <section id="tab-investigate" class="tab-panel">
+        <div class="hero">
+          <div class="hero-copy"><div class="eyebrow gold">CASE FILE 001 <span>•</span> OPEN</div><h1>The Forgotten<br><i>City.</i></h1><p>A cartographer has vanished. His boat remains untouched. The city is hiding something — and every person you meet knows a different piece of it.</p><div class="hero-meta"><span>◷ 25–40 MIN</span><span>◈ INVESTIGATION</span><span>◎ STORY DRIVEN</span></div></div>
+          <div class="hero-graphic"><div class="moon"></div><div class="tower"></div><div class="cityline"></div><div class="hero-coordinate">31° 08' N<br>04° 22' E</div></div>
+        </div>
+        <div class="section-head"><div><span class="eyebrow">EXPLORE THE CITY</span><h2>Choose your next lead.</h2></div><span class="small-muted">LOCATIONS <b id="visitedCount">01</b> / 05</span></div>
+        <div id="locations" class="location-grid"></div>
+        <div class="scene-panel"><div><span class="eyebrow">FIELD NOTES</span><h3 id="sceneTitle">The Harbour</h3><p id="sceneDesc">A quiet stretch of docks. Elias's boat sits exactly where it was left.</p></div><div id="sceneActions" class="scene-actions"></div></div>
+        <div id="resultBox" class="result-box hidden"></div>
+      </section>
+      <section id="tab-evidence" class="tab-panel hidden">
+        <div class="page-heading"><span class="eyebrow">INVESTIGATION RECORD</span><h1>Evidence <i>board.</i></h1><p>Every clue is stored in your personal case file.</p></div><div id="evidenceList" class="evidence-list"></div>
+        <div class="notes-panel"><div class="section-head"><div><span class="eyebrow">PRIVATE NOTES</span><h2>What are you thinking?</h2></div></div><form id="noteForm"><textarea id="noteInput" maxlength="500" placeholder="Record a theory, connection or question..."></textarea><button class="primary">Save note ↗</button></form><div id="notesList"></div></div>
+      </section>
+      <section id="tab-people" class="tab-panel hidden">
+        <div class="page-heading"><span class="eyebrow">INTERROGATION ROOM</span><h1>People of <i>the city.</i></h1><p>Ask questions. Read between the lines. Characters respond according to what they know and what you have discovered.</p></div>
+        <div class="people-layout"><div id="characterList" class="character-list"></div><div class="chat-panel"><div class="chat-head"><div class="avatar" id="chatAvatar">J</div><div><b id="chatName">Jonas</b><small id="chatRole">HARBOURMASTER</small></div><span class="live-tag">● AVAILABLE</span></div><div id="chatMessages" class="chat-messages"><div class="chat-welcome">Conversation begins here. Ask a clear question and pay attention to what is left unsaid.</div></div><form id="chatForm" class="chat-compose"><input id="chatInput" maxlength="700" placeholder="Ask a question..." autocomplete="off"><button class="primary" aria-label="Send">↑</button></form><div class="ai-note" id="aiNote">Character responses are grounded in the case facts.</div></div></div>
+      </section>
+      <section id="tab-deduction" class="tab-panel hidden">
+        <div class="page-heading"><span class="eyebrow">CASE CONCLUSION</span><h1>Connect the <i>truth.</i></h1><p>Submit a conclusion when you have gathered enough evidence. Your deduction is checked against the mystery's canonical facts.</p></div>
+        <div class="deduction-card"><div class="deduction-top"><span class="eyebrow">YOUR THEORY</span><span class="small-muted">REQUIRES 3 CLUES</span></div><label>WHO IS AT THE CENTRE OF THIS DISAPPEARANCE?</label><select id="suspect"><option value="">Select a person</option><option>Elias Voss</option><option>Jonas</option><option>Mira</option><option>The Grey-Coated Visitor</option></select><label>WHAT BEST EXPLAINS THE EVIDENCE?</label><select id="theory"><option value="">Select your explanation</option><option value="staged">The disappearance was staged; Elias is hiding beneath the city.</option><option value="abduction">Elias was taken away from the harbour.</option><option value="escape">Elias sailed away in his boat.</option></select><button id="submitDeduction" class="primary">Submit deduction ↗</button><div id="deductionResult" class="deduction-result hidden"></div></div>
+        <div class="integrity-note"><b>HOW THE MYSTERY WORKS</b><p>The mystery's core facts and solution are scripted for consistency. AI can shape character conversations, but it cannot change evidence, invent the culprit or rewrite your save file.</p></div>
+      </section>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body></html>
